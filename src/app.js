@@ -1,4 +1,5 @@
 ﻿const express = require('express');
+const mongoose = require('mongoose');
 const rateLimit = require('express-rate-limit');
 const authRoutes = require('./routes/auth.routes');
 const submissionRoutes = require('./routes/submission.routes');
@@ -27,6 +28,12 @@ app.use('/submissions', submissionRoutes);
 
 app.get('/', (req, res) => {
   res.json({ message: 'LMS API is running' });
+});
+
+app.get('/health', (req, res) => {
+  const states = ['disconnected', 'connected', 'connecting', 'disconnecting'];
+  const dbState = states[mongoose.connection.readyState] || 'unknown';
+  res.json({ status: 'ok', db: dbState });
 });
 
 app.use((req, res) => {
