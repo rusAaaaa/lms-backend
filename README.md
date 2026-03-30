@@ -41,6 +41,7 @@ JWT_SECRET=change_this_secret
 Auth
 
 1. `POST /auth/login`
+2. `POST /auth/register`
 
 Submissions
 
@@ -55,3 +56,31 @@ Submissions
 - Students can see only their own submissions.
 - Teachers can see all submissions.
 - Status cannot go backward.
+
+## Database Schema
+
+User
+- id
+- email
+- password
+- role
+
+Submission
+- id
+- title
+- description
+- status
+- studentId
+- createdAt
+
+Feedback
+- id
+- submissionId
+- teacherId
+- comment
+
+IntegrationLog
+- id
+- event
+- payload
+- createdAt
